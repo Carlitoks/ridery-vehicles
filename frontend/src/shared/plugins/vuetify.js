@@ -6,7 +6,7 @@ import * as directives from 'vuetify/directives'
 const light = {
   dark: false,
   colors: {
-    background: '#F5F5F5',
+    background: '#F2F4F7',
     surface: '#FFFFFF',
     primary: '#1976D2',
     'primary-darken-1': '#1565C0',
@@ -61,15 +61,22 @@ export default createVuetify({
     },
     VCard: {
       rounded: 'lg',
-      elevation: 2
+      elevation: 1
     },
     VTextField: {
       variant: 'outlined',
-      density: 'comfortable'
+      density: 'compact',
+      hideDetails: 'auto'
     },
     VSelect: {
       variant: 'outlined',
-      density: 'comfortable'
+      density: 'compact',
+      hideDetails: 'auto'
+    },
+    VCombobox: {
+      variant: 'outlined',
+      density: 'compact',
+      hideDetails: 'auto'
     }
   }
 })

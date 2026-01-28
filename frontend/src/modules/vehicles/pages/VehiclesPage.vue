@@ -45,11 +45,11 @@ const sortOptions = [
   { title: 'Año (menor)', value: 'year' }
 ]
 
-// Status colors
+// Status colors (semantic tokens from vuetify theme)
 const statusColors = {
-  disponible: 'success',
-  en_mantenimiento: 'warning',
-  en_servicio: 'info'
+  disponible: 'status-disponible',
+  en_mantenimiento: 'status-mantenimiento',
+  en_servicio: 'status-servicio'
 }
 
 const statusLabels = {
@@ -261,12 +261,12 @@ const formatDate = (date) => {
         sm="6"
         lg="4"
       >
-        <v-card>
+        <v-card class="card--interactive">
           <v-card-title class="d-flex flex-wrap justify-space-between align-center ga-2 pb-1">
             <span class="text-body-1 text-sm-h6 font-weight-medium">
               {{ vehicle.brand }} {{ vehicle.model }}
             </span>
-            <v-chip :color="statusColors[vehicle.status]" size="x-small">
+            <v-chip :color="statusColors[vehicle.status]" size="x-small" variant="flat">
               {{ statusLabels[vehicle.status] }}
             </v-chip>
           </v-card-title>
@@ -383,3 +383,13 @@ const formatDate = (date) => {
     </v-snackbar>
   </div>
 </template>
+
+<style scoped>
+.card--interactive {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card--interactive:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+</style>
